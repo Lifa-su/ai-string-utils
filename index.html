@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI String Utils - Smart Text Transformer</title>
+<meta name="description" content="Free online string utility tool. Convert case, reverse, encrypt, regex replace, and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f1117;--sf:#1a1d27;--sf2:#242836;--bd:#2e3348;--tx:#e4e6f0;--tx2:#9ca0b8;--ac:#6c5ce7;--ac2:#a29bfe;--gn:#00cec9;--rd:12px;--sh:0 4px 24px rgba(0,0,0,.3)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;min-height:100vh}
+.ct{max-width:1200px;margin:0 auto;padding:0 20px}
+header{padding:32px 0 24px;text-align:center;border-bottom:1px solid var(--bd)}
+h1{font-size:2rem;font-weight:700;background:linear-gradient(135deg,var(--ac),var(--ac2),var(--gn));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+header p{color:var(--tx2);font-size:.95rem}
+.sb{display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.st{background:var(--sf);padding:6px 16px;border-radius:20px;font-size:.85rem;color:var(--tx2);border:1px solid var(--bd)}
+.st span{color:var(--ac2);font-weight:600}
+.is{margin:28px 0 20px}
+.is label{display:block;font-weight:600;margin-bottom:8px;font-size:.95rem}
+textarea{width:100%;min-height:140px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--rd);padding:16px;color:var(--tx);font-size:.95rem;font-family:inherit;resize:vertical;transition:border-color .2s}
+textarea:focus{outline:none;border-color:var(--ac)}
+textarea::placeholder{color:var(--tx2)}
+.cl{display:flex;gap:12px;margin:16px 0 24px;flex-wrap:wrap;align-items:end}
+.cl .fd{flex:1;min-width:180px}
+.cl label{display:block;font-size:.85rem;color:var(--tx2);margin-bottom:4px}
+.cl input{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;color:var(--tx);font-size:.9rem;font-family:'SF Mono',Monaco,Consolas,monospace}
+.cl input:focus{outline:none;border-color:var(--ac)}
+.cl input[type=number]{width:80px;text-align:center}
+.tt{font-size:1.1rem;font-weight:600;margin:28px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-bottom:20px}
+.cd{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rd);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.cd:hover{border-color:var(--ac);box-shadow:var(--sh)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--sf2);border-bottom:1px solid var(--bd)}
+.cn{font-size:.85rem;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px}
+.cp{background:transparent;border:1px solid var(--bd);color:var(--tx2);padding:4px 12px;border-radius:6px;font-size:.78rem;cursor:pointer;transition:all .2s}
+.cp:hover{border-color:var(--ac);color:var(--ac2)}
+.cp.ok{border-color:var(--gn);color:var(--gn)}
+.cb{padding:12px 14px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.88rem;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow-y:auto;min-height:40px;color:var(--tx);line-height:1.5}
+.cb::-webkit-scrollbar{width:6px}
+.cb::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+.em{color:var(--tx2);font-style:italic;font-family:inherit}
+footer{text-align:center;padding:32px 0;color:var(--tx2);font-size:.85rem;border-top:1px solid var(--bd);margin-top:40px}
+footer a{color:var(--ac2);text-decoration:none}
+@media(max-width:600px){h1{font-size:1.5rem}.gr{grid-template-columns:1fr}.cl{flex-direction:column}.ct{padding:0 14px}}
+</style>
+</head>
+<body>
+<div class="ct">
+<header>
+<h1>🔤 AI String Utils</h1>
+<p>Smart text transformer — all conversions in real time, right in your browser</p>
+<div class="sb">
+<div class="st">Chars: <span id="cc">0</span></div>
+<div class="st">Words: <span id="wc">0</span></div>
+<div class="st">Lines: <span id="lc">0</span></div>
+</div>
+</header>
+<div class="is"><label for="inp">Input Text</label><textarea id="inp" placeholder="Paste or type your text here..." autofocus></textarea></div>
+<div class="cl">
+<div class="fd"><label for="rp">Regex Pattern</label><input type="text" id="rp" placeholder="e.g. \d+"></div>
+<div class="fd"><label for="rr">Replace With</label><input type="text" id="rr" placeholder="e.g. #"></div>
+<div class="fd" style="flex:0;min-width:auto"><label for="cs">Caesar Shift</label><input type="number" id="cs" value="3" min="1" max="25"></div>
+</div>
+<div class="tt">📝 Case Conversions</div><div class="gr" id="g1"></div>
+<div class="tt">🔧 Transformations</div><div class="gr" id="g2"></div>
+<div class="tt">🔐 Encryption</div><div class="gr" id="g3"></div>
+<div class="tt">🔍 Regex Replace</div><div class="gr" id="g4"></div>
+<footer><p>AI String Utils — Built with ❤️ | All processing happens locally in your browser</p></footer>
+</div>
+<script>
+function mk(id,t,g){const c=document.createElement('div');c.className='cd';c.innerHTML=`<div class="ch"><span class="cn">${t}</span><button class="cp" onclick="cp(this,'${id}')">📋 Copy</button></div><div class="cb em" id="${id}">Type something above...</div>`;document.getElementById(g).appendChild(c)}
+function cp(b,id){const t=document.getElementById(id).textContent;if(!t||t==='Type something above...')return;navigator.clipboard.writeText(t);b.textContent='✓ Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 Copy';b.classList.remove('ok')},1500)}
+const cards=[
+['upper','UPPER CASE','g1'],['lower','lower case','g1'],['title','Title Case','g1'],
+['camel','camelCase','g1'],['snake','snake_case','g1'],['kebab','kebab-case','g1'],['pascal','PascalCase','g1'],
+['reverse','Reversed','g2'],['dedup','Deduplicate Chars','g2'],
+['nospace','Remove Spaces','g2'],['nonl','Remove Newlines','g2'],
+['rot13','ROT13','g3'],['caesar','Caesar Cipher','g3'],
+['regex','Regex Result','g4']
+];
+cards.forEach(c=>mk(c[0],c[1],c[2]));
+
+function toTitle(s){return s.replace(/\w\S*/g,t=>t.charAt(0).toUpperCase()+t.substr(1).toLowerCase())}
+function toWords(s){return s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase().split(/\s+/).filter(Boolean)}
+function toCamel(s){const w=toWords(s);return w.length?w[0]+w.slice(1).map(x=>x[0].toUpperCase()+x.slice(1)).join(''):''}
+function toSnake(s){return toWords(s).join('_')}
+function toKebab(s){return toWords(s).join('-')}
+function toPascal(s){return toWords(s).map(x=>x[0].toUpperCase()+x.slice(1)).join('')}
+function rot13(s){return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b)})}
+function caesar(s,n){n=((n%26)+26)%26;return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+n)%26+b)})}
+function dedup(s){return[...new Set(s)].join('')}
+
+function update(){
+const s=document.getElementById('inp').value;
+const rp=document.getElementById('rp').value;
+const rr=document.getElementById('rr').value;
+const cs=parseInt(document.getElementById('cs').value)||3;
+document.getElementById('cc').textContent=s.length;
+document.getElementById('wc').textContent=s.trim()?s.trim().split(/\s+/).length:0;
+document.getElementById('lc').textContent=s?s.split('\n').length:0;
+const e=s.length===0;
+const set=(id,v)=>{const el=document.getElementById(id);if(e){el.textContent='Type something above...';el.className='cb em'}else{el.textContent=v;el.className='cb'}};
+set('upper',s.toUpperCase());
+set('lower',s.toLowerCase());
+set('title',toTitle(s));
+set('camel',toCamel(s));
+set('snake',toSnake(s));
+set('kebab',toKebab(s));
+set('pascal',toPascal(s));
+set('reverse',[...s].reverse().join(''));
+set('dedup',dedup(s));
+set('nospace',s.replace(/ /g,''));
+set('nonl',s.replace(/\n/g,''));
+set('rot13',rot13(s));
+set('caesar',caesar(s,cs));
+try{if(rp&&s){const re=new RegExp(rp,'g');set('regex',s.replace(re,rr))}else if(e){set('regex','')}else{const el=document.getElementById('regex');el.textContent='Enter a regex pattern above...';el.className='cb em'}}catch(err){const el=document.getElementById('regex');el.textContent='Invalid regex: '+err.message;el.className='cb em'}
+}
+document.getElementById('inp').addEventListener('input',update);
+document.getElementById('rp').addEventListener('input',update);
+document.getElementById('rr').addEventListener('input',update);
+document.getElementById('cs').addEventListener('input',update);
+</script>
+<script src="https://m.servedby-buysellads.com/monetization.custom.js" type="text/javascript"></script>
+</body>
+</html>
